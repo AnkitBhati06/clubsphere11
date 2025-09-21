@@ -1,0 +1,19 @@
+{
+  "name": "club-sphere",
+  "version": "1.0.0",
+  "description": "A college clubs and events management platform",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "install-backend": "cd backend && npm install",
+    "install-frontend": "cd frontend && npm install",
+    "install-all": "npm run install-backend && npm run install-frontend"
+  },
+  "keywords": ["clubs", "events", "college", "management"],
+  "author": "Club Sphere Team",
+  "license": "MIT",
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

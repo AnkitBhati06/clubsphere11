@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Sphere - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: #1976d2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .auth-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        
+        .btn:hover {
+            background: #1565c0;
+        }
+        
+        .btn-secondary {
+            background: #666;
+        }
+        
+        .btn-secondary:hover {
+            background: #555;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .club-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .club-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .club-description {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .club-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #1976d2;
+        }
+        
+        .admin-panel {
+            background: #fff3e0;
+            border: 1px solid #ffb74d;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-panel h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        
+        .tab-container {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 10px;
+            background: #f0f0f0;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .tab.active {
+            background: #1976d2;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .logout-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            float: right;
+            margin-top: -10px;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .success {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏛️ Club Sphere</h1>
+            <p>College Clubs & Events Management</p>
+        </div>
+
+        <!-- Login/Signup Form -->
+        <div id="auth-container" class="content">
+            <div class="auth-form">
+                <h2>Welcome to Club Sphere</h2>
+                <p style="margin-bottom: 20px; color: #666;">Sign in to explore college clubs and events</p>
+                
+                <div id="error-message" class="error hidden"></div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                
+                <button class="btn" onclick="handleLogin()">Sign In</button>
+                <button class="btn btn-secondary" onclick="toggleAuth()">Create Account</button>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 8px; text-align: center;">
+                    <small style="color: #1976d2;">
+                        💡 Admin access: Use @admin.com email<br>
+                        Demo: admin@admin.com / password123
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Dashboard -->
+        <div id="user-dashboard" class="content hidden">
+            <div class="header">
+                <h2>Welcome, <span id="user-name"></span>!</h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="search-clubs" placeholder="Search clubs..." style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            
+            <div id="clubs-list">
+                <div class="club-card">
+                    <div class="club-name">Tech Club</div>
+                    <div class="club-description">A community of technology enthusiasts who love coding, innovation, and building amazing projects together.</div>
+                    <div class="club-stats">
+                        <span>👥 45 Members</span>
+                        <span>📅 8 Events</span>
+                    </div>
+                </div>
+                
+                <div class="club-card">
+                    <div class="club-name">Sports Club</div>
+                    <div class="club-description">Join us for various sports activities, tournaments, and fitness events. Stay active and healthy!</div>
+                    <div class="club-stats">
+                        <span>👥 32 Members</span>
+                        <span>📅 12 Events</span>
+                    </div>
+                </div>
+                
+                <div class="club-card">
+                    <div class="club-name">Music Club</div>
+                    <div class="club-description">For music lovers! Join our band, participate in concerts, and share your musical talents.</div>
+                    <div class="club-stats">
+                        <span>👥 28 Members</span>
+                        <span>📅 6 Events</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" class="content hidden">
+            <div class="header">
+                <h2>Admin Dashboard</h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="admin-panel">
+                <h3>🔧 Admin Controls</h3>
+                <p>You have admin privileges. Manage clubs, events, and members.</p>
+            </div>
+            
+            <div class="tab-container">
+                <button class="tab active" onclick="switchTab('clubs')">Clubs</button>
+                <button class="tab" onclick="switchTab('events')">Events</button>
+                <button class="tab" onclick="switchTab('members')">Members</button>
+            </div>
+            
+            <div id="clubs-tab" class="tab-content active">
+                <h3>Manage Clubs</h3>
+                <button class="btn" onclick="createClub()">Create New Club</button>
+                
+                <div class="club-card">
+                    <div class="club-name">Tech Club</div>
+                    <div class="club-description">A community of technology enthusiasts</div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-secondary" style="width: auto; margin-right: 10px;">Edit</button>
+                        <button class="btn" style="width: auto; background: #d32f2f;">Delete</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="events-tab" class="tab-content">
+                <h3>Manage Events</h3>
+                <button class="btn" onclick="createEvent()">Create New Event</button>
+                
+                <div class="club-card">
+                    <div class="club-name">Hackathon 2024</div>
+                    <div class="club-description">Annual coding competition</div>
+                    <div class="club-stats">
+                        <span>📅 Dec 15, 2024</span>
+                        <span>📍 Main Campus</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="members-tab" class="tab-content">
+                <h3>Manage Members</h3>
+                <p>Add or remove members from clubs</p>
+                
+                <div class="club-card">
+                    <div class="club-name">John Doe</div>
+                    <div class="club-description">john.doe@college.com</div>
+                    <button class="btn" style="width: auto; background: #d32f2f; margin-top: 10px;">Remove</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        const API_BASE = 'http://localhost:5000/api';
+
+        // Auth functions
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('hidden');
+            setTimeout(() => errorDiv.classList.add('hidden'), 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success';
+            successDiv.textContent = message;
+            document.querySelector('.content').insertBefore(successDiv, document.querySelector('.content').firstChild);
+            setTimeout(() => successDiv.remove(), 3000);
+        }
+
+        async function handleLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentUser = data.user;
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    if (data.user.role === 'admin') {
+                        showDashboard('admin');
+                    } else {
+                        showDashboard('user');
+                    }
+                } else {
+                    showError(data.message || 'Login failed');
+                }
+            } catch (error) {
+                showError('Network error. Make sure backend is running on port 5000');
+            }
+        }
+
+        function showDashboard(type) {
+            document.getElementById('auth-container').classList.add('hidden');
+            
+            if (type === 'admin') {
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+            } else {
+                document.getElementById('user-dashboard').classList.remove('hidden');
+                document.getElementById('user-name').textContent = currentUser.name;
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            
+            document.getElementById('auth-container').classList.remove('hidden');
+            document.getElementById('user-dashboard').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            
+            // Clear form
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function toggleAuth() {
+            // For demo, just show a message
+            showError('Signup feature not implemented in this demo. Use existing accounts.');
+        }
+
+        // Admin functions
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function createClub() {
+            showSuccess('Create Club feature - would open modal in full app');
+        }
+
+        function createEvent() {
+            showSuccess('Create Event feature - would open modal in full app');
+        }
+
+        // Check if user is already logged in
+        window.onload = function() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            
+            if (token && user) {
+                currentUser = JSON.parse(user);
+                if (currentUser.role === 'admin') {
+                    showDashboard('admin');
+                } else {
+                    showDashboard('user');
+                }
+            }
+        };
+    </script>
+</body>
+</html>
+

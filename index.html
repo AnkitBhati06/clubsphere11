@@ -1,0 +1,29 @@
+<html>
+  <body>
+    <input type="text" />
+    <button onclick="Addtodo()">add todo</button>
+
+    <script>
+        let ctr=1;
+
+        function DeleteTodo(index){
+const element=document.getElementById("todo-"+index) ;
+element.parentNode.removeChild(element);
+     }
+      function Addtodo() {
+        const inputEL = document.querySelector("input");
+        const value = inputEL.value;
+
+        const newdivEL = document.createElement("div");
+        newdivEL.setAttribute("id","todo-"  + ctr );
+        
+        newdivEL.innerHTML =
+          "<div>" +
+          value +
+          "</div><button onclick='DeleteTodo("+ ctr +")'>delete</button>";
+        document.body.appendChild(newdivEL);
+        ctr=ctr+1;
+      }
+    </script>
+  </body>
+</html>
